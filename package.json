@@ -13,17 +13,16 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/sourkristi/to-do-list/issues"
   },
   "homepage": "https://github.com/sourkristi/to-do-list#readme",
-  "devDependencies": {
-    "webpack": "^5.113.0",
-    "webpack-cli": "^7.3.1",
-    "webpack-dev-server": "^6.1.0"
-  },
   "dependencies": {
     "date-fns": "^4.4.0"
+  },
+  "devDependencies": {
+    "webpack-cli": "^7.3.1",
+    "webpack-dev-server": "^6.1.0"
   }
 }
