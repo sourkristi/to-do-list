@@ -3,6 +3,7 @@ import { createTodo, toggleComplete } from "./modules/Todo.js";
 import { getTodos } from "./modules/Project.js";
 import { findTodoById } from "./modules/Project.js";
 import { deleteTodo } from "./modules/Project.js";
+import { createTodoStore, addProject } from "./modules/TodoStore.js";
 
 const inbox = createProject("Inbox");
 const work = createProject("Work");
@@ -78,3 +79,22 @@ console.log(
 deleteTodo(errands, first.id);
 deleteTodo(errands, last.id);
 console.log("Test 6d - after deleting all:", errands.todos);
+
+const foundTodo = findTodoById(inbox, buyMilk.id);
+
+if (foundTodo) {
+  console.log("Found:", foundTodo.title);
+} else {
+  console.log("No todo found with that id.");
+}
+
+const store = createTodoStore();
+console.log("Test 7a - empty store:", store);
+
+const inboxProject = createProject("Inbox");
+const workProject = createProject("Work");
+
+addProject(store, inboxProject);
+addProject(store, workProject);
+
+console.log("Test 7b - store:", JSON.stringify(store, null, 2));
