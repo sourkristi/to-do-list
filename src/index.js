@@ -3,7 +3,8 @@ import { createTodoStore, addProject, getProjects, findProjectById,} from "./mod
 import { createTodo } from "./modules/Todo.js";
 import { renderProjects } from "./dom/renderProjects.js";
 import { renderTodos } from "./dom/renderTodos.js";
-import { renderProjectTitle } from "./dom/renderProjects.js";
+import { renderProjectTitle } from "./dom/renderProjectTitle.js";
+import { setupTodoForm } from "./dom/setupTodoForm.js";
 
 const store = createTodoStore();
 
@@ -32,4 +33,17 @@ const renderApp = () => {
   renderTodos(getTodos(selectedProject));
 };
 
+const handleAddTodo = (todoData) => { 
+  try {
+    const createdTodo = createTodo(todoData); 
+    addTodo(selectedProject, createdTodo);
+    renderApp()
+    return createdTodo;
+  } catch (error) {
+    console.error("Failed to create todo:", error);
+    return null;
+  }
+}
+
 renderApp();
+setupTodoForm(handleAddTodo);
