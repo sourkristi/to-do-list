@@ -33,3 +33,17 @@ export const deleteTodo = (project, todoId) => {
 
   project.todos.splice(index, 1);
 };
+
+export const sortTodos = (todos) => {
+  return [...todos].sort((a, b) => {
+    if (a.isComplete !== b.isComplete) {
+      return Number(a.isComplete) - Number(b.isComplete);
+    }
+
+    if (!a.dueDate && !b.dueDate) return 0;
+    if (!a.dueDate) return 1;
+    if (!b.dueDate) return -1;
+
+    return new Date(a.dueDate) - new Date(b.dueDate);
+  });
+};
